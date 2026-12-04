@@ -49,7 +49,7 @@ class Shell:
                     elif action=='render':
                         from markdown_view import render
                         result={'html':render(str(data.get('text',''))[:500_000])}
-                    elif action in {'send','native','voice','wake','game','eco','stop','mic','import_md','save_md','save_html','export_chat','draft','quit'}:
+                    elif action in {'send','native','voice','wake','game','eco','stop','mic','import_md','save_md','save_html','export_chat','draft','copy','quit'}:
                         shell.actions.put(data);result={'accepted':True}
                     else:self.send_error(400);return
                     body=json.dumps(result,ensure_ascii=False).encode('utf-8')
@@ -100,6 +100,8 @@ class Shell:
             if text and not app.busy:app.run_action(text)
         elif action=='draft':
             app.entry.delete(0,'end');app.entry.insert(0,str(data.get('text',''))[:32000]);app.schedule_draft()
+        elif action=='copy':
+            app.root.clipboard_clear();app.root.clipboard_append(str(data.get('text',''))[:500_000]);app.status.set('Текст скопирован.')
         elif action=='mic':app.submit(True)
         elif action=='stop':app.stop_speech()
         elif action=='wake':app.toggle_wake()
