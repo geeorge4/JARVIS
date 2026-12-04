@@ -6,7 +6,7 @@ from unittest import TestCase,mock
 from urllib.request import Request,build_opener,ProxyHandler
 from urllib.error import HTTPError
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from html_shell import Shell
+from html_shell import Shell,orb_state
 
 class HtmlBridgeTests(TestCase):
     def setUp(self):
@@ -36,3 +36,20 @@ class HtmlBridgeTests(TestCase):
     def test_send_is_queued_for_tk_thread(self):
         response=self.request({'action':'send','text':'помощь'},self.shell.token)
         self.assertTrue(response['accepted']);self.assertEqual(self.shell.actions.get_nowait()['text'],'помощь')
+    def test_orb_tracks_real_backend_states(self):
+        import threading
+        app=self.shell.app
+        self.assertEqual(orb_state(app),'idle')
+        app.busy=True
+        self.assertEqual(orb_state(app),'thinking')
+        app.status.get=lambda:'Слушаю команду…'
+        self.assertEqual(orb_state(app),'listening')
+        speaking=threading.Event();speaking.set()
+        app.assistant=SimpleNamespace(speech=SimpleNamespace(speaking=speaking))
+        self.assertEqual(orb_state(app),'speaking')
+        speaking.clear();app.busy=False;app.background_recording=True
+        self.assertEqual(orb_state(app),'listening')
+    def test_game_mode_pauses_orb_without_losing_state(self):
+        app=self.shell.app;app.game_mode=True;app.busy=True;self.shell.pump()
+        state=self.request({'action':'state'},self.shell.token)
+        self.assertEqual(state['orb_state'],'thinking');self.assertTrue(state['animation_paused'])

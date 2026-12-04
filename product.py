@@ -5,9 +5,9 @@ from pathlib import Path
 import tkinter as tk
 from tkinter import messagebox
 
-VERSION = '3.0.1'
+VERSION = '3.1.0'
 RELEASE_CHANNEL = 'stable'
-CHANGES = ('Первый стабильный релиз JARVIS. Новый HTML-интерфейс с потоковым чатом, Markdown CommonMark и расширениями GitHub: таблицы, списки задач, зачёркивание, сноски и подсветка кода. Добавлен редактор .md с предпросмотром и экспортом в Markdown и HTML. Голос, CS2, память и JARVIS WORK сохранены.')
+CHANGES = ('Живой орб вернулся в HTML-интерфейс: отдельная вкладка с объёмной сферой из частиц. Вращение и пульсация зависят от состояния JARVIS — ожидание, прослушивание, обработка запроса и озвучка. С орба можно отправить команду и включить микрофон. Анимация приостанавливается в игре, при высокой нагрузке и на скрытой вкладке.')
 PREFS = Path(os.environ.get('LOCALAPPDATA', str(Path.home()))) / 'JARVISASSISTENT' / 'settings.json'
 
 def load():

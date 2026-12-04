@@ -13,6 +13,13 @@ from urllib.request import Request,urlopen,build_opener,ProxyHandler
 ROOT=Path(__file__).resolve().parent
 LOCAL=build_opener(ProxyHandler({}))
 
+def orb_state(app):
+    speech=getattr(getattr(app,'assistant',None),'speech',None)
+    speaking=getattr(speech,'speaking',None)
+    if speaking is not None and speaking.is_set():return 'speaking'
+    if getattr(app,'background_recording',False) or (app.busy and 'Слуш' in app.status.get()):return 'listening'
+    return 'thinking' if app.busy else 'idle'
+
 class Shell:
     def __init__(self,app):
         self.app=app;self.actions=queue.Queue();self.lock=threading.Lock();self.snapshot={};self.messages=[];self.preview='';self.revision=0;self.show_id=0;self.md_source='';self.md_revision=0;self.stopped=False
@@ -90,7 +97,7 @@ class Shell:
         if self.stopped:return
         import product
         with self.lock:
-            self.snapshot={'version':product.VERSION,'channel':'stable','revision':self.revision,'messages':list(self.messages),'preview':self.preview,'busy':app.busy,'status':app.status.get(),'wake':app.wake_enabled,'voice':app.voice_output,'game':app.game_mode,'eco':app.chat_eco_var.get(),'show_id':self.show_id,'draft':app.entry.get(),'commands':app.filtered_commands,'md_source':self.md_source,'md_revision':self.md_revision}
+            self.snapshot={'version':product.VERSION,'channel':'stable','revision':self.revision,'messages':list(self.messages),'preview':self.preview,'busy':app.busy,'status':app.status.get(),'orb_state':orb_state(app),'animation_paused':bool(app.game_mode or getattr(app,'guard_paused',False)),'wake':app.wake_enabled,'voice':app.voice_output,'game':app.game_mode,'eco':app.chat_eco_var.get(),'show_id':self.show_id,'draft':app.entry.get(),'commands':app.filtered_commands,'md_source':self.md_source,'md_revision':self.md_revision}
         app.root.after(150,self.pump)
 
     def action(self,data):
