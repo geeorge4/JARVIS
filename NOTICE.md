@@ -21,3 +21,7 @@ not remove them. No game client, game code or Valve/Gaijin assets are distribute
 
 JARVIS is an independent project, not affiliated with Valve, Gaijin, Roblox,
 Marvel, Microsoft or the authors of any optional models or music.
+
+## HTML / Markdown
+
+JARVIS uses pywebview (BSD-3-Clause), markdown-it-py and mdit-py-plugins (MIT), linkify-it-py (MIT), Bleach (Apache-2.0) and Pygments (BSD-2-Clause). These packages and their licenses are distributed through their upstream Python packages. WebView2 Runtime is provided by Microsoft and retains its own terms. No web fonts or CDN scripts are bundled into the interface.

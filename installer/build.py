@@ -13,9 +13,10 @@ DIST = ROOT / 'dist'
 
 def package_files():
     files = sorted(ROOT.glob('*.py'))
-    files += [ROOT/name for name in ('README.md','LICENSE','NOTICE.md','COMMANDS.md','FEATURES.md','requirements.txt','requirements-xtts.txt','JARVIS.ico') if (ROOT/name).is_file()]
+    files += [ROOT/name for name in ('README.md','LICENSE','NOTICE.md','COMMANDS.md','FEATURES.md','requirements.txt','requirements-html.txt','requirements-xtts.txt','JARVIS.ico') if (ROOT/name).is_file()]
     files += [ROOT/'installer'/'prepare_models.py']
     files += sorted((ROOT/'assets').glob('*.svg'))
+    files += sorted((ROOT/'assets').glob('*.html'))
     return files
 
 def version():
@@ -45,7 +46,7 @@ def build():
     subprocess.run(common+['/reference:System.IO.Compression.dll','/reference:System.IO.Compression.FileSystem.dll','/resource:'+str(payload)+',payload.zip','/out:'+str(DIST/'InstallUpdates.exe'),str(ROOT/'installer'/'InstallUpdates.cs'),str(ROOT/'installer'/'Components.cs')],check=True)
     hashes={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in (payload,DIST/'InstallUpdates.exe',DIST/'JARVIS.exe')}
     (DIST/'SHA256SUMS.txt').write_text(''.join(sha+'  '+name+'\n' for name,sha in hashes.items()),encoding='utf-8')
-    (DIST/'release.json').write_text(json.dumps({'version':version(),'sha256':hashes},indent=2),encoding='utf-8')
+    (DIST/'release.json').write_text(json.dumps({'version':version(),'channel':'stable','prerelease':False,'sha256':hashes},indent=2),encoding='utf-8')
     print('Built JARVIS '+version()+' — '+str((DIST/'InstallUpdates.exe').stat().st_size)+' byte installer')
 
 if __name__=='__main__':build()

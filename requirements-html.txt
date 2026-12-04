@@ -1,0 +1,7 @@
+# HTML desktop and local CommonMark/GFM rendering. No remote CDN.
+pywebview==6.2.1
+markdown-it-py==4.3.0
+mdit-py-plugins==0.7.0
+linkify-it-py==2.2.0
+bleach==6.4.0
+Pygments==2.21.0

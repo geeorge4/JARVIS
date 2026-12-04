@@ -5,8 +5,9 @@ from pathlib import Path
 import tkinter as tk
 from tkinter import messagebox
 
-VERSION = '2.15.2'
-CHANGES = ('Гимны CS2 учитывают победы, когда после смерти показан другой игрок. Команда берётся из последних данных самого пользователя. Добавлена диагностика событий.')
+VERSION = '3.0.0'
+RELEASE_CHANNEL = 'stable'
+CHANGES = ('Первый стабильный релиз JARVIS. Новый HTML-интерфейс с потоковым чатом, Markdown CommonMark и расширениями GitHub: таблицы, списки задач, зачёркивание, сноски и подсветка кода. Добавлен редактор .md с предпросмотром и экспортом в Markdown и HTML. Голос, CS2, память и JARVIS WORK сохранены.')
 PREFS = Path(os.environ.get('LOCALAPPDATA', str(Path.home()))) / 'JARVISASSISTENT' / 'settings.json'
 
 def load():

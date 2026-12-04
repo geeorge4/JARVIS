@@ -1,4 +1,5 @@
-# JARVIS 2.3.0 — Python 3.12, Windows x64
+# JARVIS 3.0.0 stable — Python 3.12, Windows x64
+-r requirements-html.txt
 # Python packages only. Ollama, Qwen, Whisper and Piper voice models are separate.
 # tkinter, ctypes, json, urllib and winsound belong to Python / Windows.
 numpy==2.5.4

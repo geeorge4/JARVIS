@@ -156,7 +156,15 @@ class App:
   self.root.bind('<Map>',self.on_map)
   self.root.bind('<MouseWheel>',self.settings_wheel)
   self.root.after(100,self.apply_taskbar)
-  threading.Thread(target=self.worker,daemon=True).start();self.tick();self.root.after(300,lambda:None if self.game_mode else product.whats_new(self.root));self.root.mainloop()
+  threading.Thread(target=self.worker,daemon=True).start();self.tick();self.root.after(300,lambda:None if self.game_mode else product.whats_new(self.root))
+  if '--classic' not in sys.argv and prefs.get('html_ui',True):self.root.after(0,self.setup_html)
+  self.root.mainloop()
+ def setup_html(self):
+  try:
+   from html_shell import attach
+   attach(self)
+  except Exception as exc:
+   self.root.deiconify();self.status.set('HTML-интерфейс недоступен. Классическая панель работает: '+str(exc))
  def open_search(self):
   self.page('Нейрочат');self.chat_search.pack(fill='x',padx=10,pady=3,before=self.answer);self.search_entry.focus_set();self.find_chat();return 'break'
  def close_search(self):
